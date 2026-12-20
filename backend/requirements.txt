@@ -1,0 +1,6 @@
+# Core Lambda-compatible dependencies (boto3 is provided by AWS Lambda Python 3.11 runtime)
+pydantic>=2.7.0,<3.0.0
+pydantic-settings>=2.2.0,<3.0.0
+requests>=2.31.0,<3.0.0
+numpy>=1.26.0,<2.1.0
+python-dotenv>=1.0.1,<2.0.0

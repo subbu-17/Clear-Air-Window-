@@ -1,0 +1,12 @@
+.venv/
+venv/
+tests/
+scripts/
+data/cache/
+data/local_db.json
+data/feasibility_raw.json
+data/mock_dev_data.json
+__pycache__/
+*.pyc
+.pytest_cache/
+.env

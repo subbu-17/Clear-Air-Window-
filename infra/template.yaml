@@ -1,0 +1,255 @@
+AWSTemplateFormatVersion: '2010-09-09'
+Transform: AWS::Serverless-2016-10-31
+Description: >
+  Clear Air Window — Confidence-Aware Cricket Practice Planner
+  Mandatory services: AWS Lambda, Amazon EventBridge, Amazon DynamoDB, AWS Amplify (frontend).
+
+Parameters:
+  EnvironmentName:
+    Type: String
+    Default: prod
+  OpenAQApiKey:
+    Type: String
+    NoEcho: true
+    Default: ""
+  CpcbApiKey:
+    Type: String
+    NoEcho: true
+    Default: ""
+  CorsAllowedOrigin:
+    Type: String
+    Default: "*"
+  CollectionScheduleExpression:
+    Type: String
+    Default: "rate(15 minutes)"
+
+Globals:
+  Function:
+    Runtime: python3.11
+    Timeout: 30
+    MemorySize: 512
+    CodeUri: ../backend/
+    Environment:
+      Variables:
+        STORAGE_BACKEND: dynamodb
+        DYNAMODB_GROUNDS_TABLE: !Ref GroundsTable
+        DYNAMODB_STATIONS_TABLE: !Ref StationsTable
+        DYNAMODB_OBSERVATIONS_TABLE: !Ref ObservationsTable
+        DYNAMODB_PREDICTIONS_TABLE: !Ref PredictionsTable
+        DYNAMODB_RECOMMENDATIONS_TABLE: !Ref RecommendationsTable
+        OPENAQ_API_KEY: !Ref OpenAQApiKey
+        CPCB_API_KEY: !Ref CpcbApiKey
+        CORS_ALLOWED_ORIGINS: !Ref CorsAllowedOrigin
+
+Resources:
+  # ---------------- DynamoDB Tables ----------------
+  GroundsTable:
+    Type: AWS::DynamoDB::Table
+    Properties:
+      TableName: !Sub clear-air-grounds-${EnvironmentName}
+      BillingMode: PAY_PER_REQUEST
+      AttributeDefinitions:
+        - AttributeName: ground_id
+          AttributeType: S
+        - AttributeName: city
+          AttributeType: S
+      KeySchema:
+        - AttributeName: ground_id
+          KeyType: HASH
+      GlobalSecondaryIndexes:
+        - IndexName: city-index
+          KeySchema:
+            - AttributeName: city
+              KeyType: HASH
+            - AttributeName: ground_id
+              KeyType: RANGE
+          Projection:
+            ProjectionType: ALL
+
+  StationsTable:
+    Type: AWS::DynamoDB::Table
+    Properties:
+      TableName: !Sub clear-air-stations-${EnvironmentName}
+      BillingMode: PAY_PER_REQUEST
+      AttributeDefinitions:
+        - AttributeName: station_id
+          AttributeType: S
+        - AttributeName: city
+          AttributeType: S
+      KeySchema:
+        - AttributeName: station_id
+          KeyType: HASH
+      GlobalSecondaryIndexes:
+        - IndexName: city-index
+          KeySchema:
+            - AttributeName: city
+              KeyType: HASH
+            - AttributeName: station_id
+              KeyType: RANGE
+          Projection:
+            ProjectionType: ALL
+
+  ObservationsTable:
+    Type: AWS::DynamoDB::Table
+    Properties:
+      TableName: !Sub clear-air-observations-${EnvironmentName}
+      BillingMode: PAY_PER_REQUEST
+      AttributeDefinitions:
+        - AttributeName: station_id
+          AttributeType: S
+        - AttributeName: observed_at
+          AttributeType: S
+      KeySchema:
+        - AttributeName: station_id
+          KeyType: HASH
+        - AttributeName: observed_at
+          KeyType: RANGE
+      TimeToLiveSpecification:
+        AttributeName: ttl_epoch
+        Enabled: true
+
+  PredictionsTable:
+    Type: AWS::DynamoDB::Table
+    Properties:
+      TableName: !Sub clear-air-predictions-${EnvironmentName}
+      BillingMode: PAY_PER_REQUEST
+      AttributeDefinitions:
+        - AttributeName: ground_id
+          AttributeType: S
+        - AttributeName: prediction_timestamp
+          AttributeType: S
+      KeySchema:
+        - AttributeName: ground_id
+          KeyType: HASH
+        - AttributeName: prediction_timestamp
+          KeyType: RANGE
+      TimeToLiveSpecification:
+        AttributeName: ttl_epoch
+        Enabled: true
+
+  RecommendationsTable:
+    Type: AWS::DynamoDB::Table
+    Properties:
+      TableName: !Sub clear-air-recommendations-${EnvironmentName}
+      BillingMode: PAY_PER_REQUEST
+      AttributeDefinitions:
+        - AttributeName: ground_id
+          AttributeType: S
+        - AttributeName: created_at
+          AttributeType: S
+      KeySchema:
+        - AttributeName: ground_id
+          KeyType: HASH
+        - AttributeName: created_at
+          KeyType: RANGE
+      TimeToLiveSpecification:
+        AttributeName: ttl_epoch
+        Enabled: true
+
+  # ---------------- Lambda Functions ----------------
+  DataCollectorFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      FunctionName: !Sub clear-air-data-collector-${EnvironmentName}
+      Handler: lambdas.data_collector.handler.lambda_handler
+      Policies:
+        - DynamoDBReadPolicy:
+            TableName: !Ref GroundsTable
+        - DynamoDBWritePolicy:
+            TableName: !Ref StationsTable
+        - DynamoDBWritePolicy:
+            TableName: !Ref ObservationsTable
+        - DynamoDBWritePolicy:
+            TableName: !Ref RecommendationsTable
+      Events:
+        PeriodicCollectionSchedule:
+          Type: Schedule
+          Properties:
+            Schedule: !Ref CollectionScheduleExpression
+            Name: !Sub clear-air-collect-schedule-${EnvironmentName}
+            Description: Trigger Clear Air Window air-quality collection every 15 minutes
+            Enabled: true
+            RetryPolicy:
+              MaximumRetryAttempts: 2
+
+  StationIntelligenceFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      FunctionName: !Sub clear-air-station-intelligence-${EnvironmentName}
+      Handler: lambdas.station_intelligence.handler.lambda_handler
+      Policies:
+        - DynamoDBReadPolicy:
+            TableName: !Ref GroundsTable
+        - DynamoDBReadPolicy:
+            TableName: !Ref StationsTable
+        - DynamoDBReadPolicy:
+            TableName: !Ref ObservationsTable
+
+  AqiForecasterFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      FunctionName: !Sub clear-air-aqi-forecaster-${EnvironmentName}
+      Handler: lambdas.aqi_forecaster.handler.lambda_handler
+      MemorySize: 1024
+      Policies:
+        - DynamoDBReadPolicy:
+            TableName: !Ref GroundsTable
+        - DynamoDBReadPolicy:
+            TableName: !Ref StationsTable
+        - DynamoDBReadPolicy:
+            TableName: !Ref ObservationsTable
+        - DynamoDBWritePolicy:
+            TableName: !Ref PredictionsTable
+
+  RecommendationEngineFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      FunctionName: !Sub clear-air-recommendation-engine-${EnvironmentName}
+      Handler: lambdas.recommendation_engine.handler.lambda_handler
+      Policies:
+        - DynamoDBReadPolicy:
+            TableName: !Ref GroundsTable
+        - DynamoDBReadPolicy:
+            TableName: !Ref StationsTable
+        - DynamoDBReadPolicy:
+            TableName: !Ref ObservationsTable
+        - DynamoDBWritePolicy:
+            TableName: !Ref RecommendationsTable
+
+  DashboardApiFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      FunctionName: !Sub clear-air-dashboard-api-${EnvironmentName}
+      Handler: lambdas.dashboard_api.handler.lambda_handler
+      MemorySize: 1024
+      FunctionUrlConfig:
+        AuthType: NONE
+        Cors:
+          AllowOrigins:
+            - !Ref CorsAllowedOrigin
+          AllowMethods:
+            - GET
+            - POST
+          AllowHeaders:
+            - Content-Type
+            - Authorization
+      Policies:
+        - DynamoDBCrudPolicy:
+            TableName: !Ref GroundsTable
+        - DynamoDBCrudPolicy:
+            TableName: !Ref StationsTable
+        - DynamoDBCrudPolicy:
+            TableName: !Ref ObservationsTable
+        - DynamoDBCrudPolicy:
+            TableName: !Ref PredictionsTable
+        - DynamoDBCrudPolicy:
+            TableName: !Ref RecommendationsTable
+
+Outputs:
+  DashboardApiUrl:
+    Description: Lambda Function URL for the Clear Air Window Dashboard API
+    Value: !GetAtt DashboardApiFunctionUrl.FunctionUrl
+  GroundsTableName:
+    Value: !Ref GroundsTable
+  ObservationsTableName:
+    Value: !Ref ObservationsTable

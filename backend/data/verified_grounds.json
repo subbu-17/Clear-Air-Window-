@@ -1,0 +1,62 @@
+[
+  {
+    "ground_id": "G001",
+    "name": "CIT Campus Cricket Ground",
+    "latitude": 11.0277,
+    "longitude": 77.027369,
+    "city": "Coimbatore",
+    "state": "Tamil Nadu",
+    "sport_verified": true,
+    "osm_id": "way/128979859",
+    "created_at": "2026-12-19T00:00:00Z",
+    "source": "osm_nominatim"
+  },
+  {
+    "ground_id": "G002",
+    "name": "PSG College of Technology Ground",
+    "latitude": 11.024683,
+    "longitude": 77.002843,
+    "city": "Coimbatore",
+    "state": "Tamil Nadu",
+    "sport_verified": true,
+    "osm_id": "way/128980433",
+    "created_at": "2026-12-19T00:00:00Z",
+    "source": "osm_nominatim"
+  },
+  {
+    "ground_id": "G003",
+    "name": "Nehru Stadium, Coimbatore",
+    "latitude": 11.005989,
+    "longitude": 76.970134,
+    "city": "Coimbatore",
+    "state": "Tamil Nadu",
+    "sport_verified": false,
+    "osm_id": "way/960623379",
+    "created_at": "2026-12-19T00:00:00Z",
+    "source": "osm_nominatim"
+  },
+  {
+    "ground_id": "G004",
+    "name": "SKCET Ground (Near SIDCO Kurichi)",
+    "latitude": 10.937125,
+    "longitude": 76.956405,
+    "city": "Coimbatore",
+    "state": "Tamil Nadu",
+    "sport_verified": true,
+    "osm_id": "node/1474928621",
+    "created_at": "2026-12-19T00:00:00Z",
+    "source": "osm_nominatim"
+  },
+  {
+    "ground_id": "G005",
+    "name": "Rathinam Campus Ground (Near SIDCO Kurichi)",
+    "latitude": 10.932987,
+    "longitude": 76.976945,
+    "city": "Coimbatore",
+    "state": "Tamil Nadu",
+    "sport_verified": true,
+    "osm_id": "node/13249353722",
+    "created_at": "2026-12-19T00:00:00Z",
+    "source": "osm_nominatim"
+  }
+]

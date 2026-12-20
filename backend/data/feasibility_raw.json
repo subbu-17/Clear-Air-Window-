@@ -1,0 +1,522 @@
+{
+  "study_timestamp_utc": "2026-12-20T08:20:22.078116+00:00",
+  "osm_grounds": {
+    "retrieved_at": "2026-12-20T08:20:22.078116+00:00",
+    "overpass": [],
+    "nominatim": [
+      {
+        "query": "Coimbatore Institute of Technology",
+        "display_name": "Coimbatore Institute of Technology, G. D. Naidu Flyover, Civil Aerodrome, Ward 37, East Zone, Coimbatore, Coimbatore North, Coimbatore, Tamil Nadu, 641001, India",
+        "osm_id": "way/128979859",
+        "latitude": 11.0276999,
+        "longitude": 77.0273693
+      },
+      {
+        "query": "PSG College of Technology Coimbatore",
+        "display_name": "PSG College of Technology, Vilankurichi Road, Peelamedu, Ward 38, North Zone, Coimbatore South, Coimbatore, Tamil Nadu, 641004, India",
+        "osm_id": "way/128980433",
+        "latitude": 11.0246833,
+        "longitude": 77.0028425
+      },
+      {
+        "query": "Nehru Stadium Coimbatore",
+        "display_name": "Nehru Stadium, AIT Colony, Ward 72, Central Zone, Coimbatore, Coimbatore North, Coimbatore, Tamil Nadu, 641001, India",
+        "osm_id": "way/960623379",
+        "latitude": 11.0059885,
+        "longitude": 76.9701336
+      },
+      {
+        "query": "Sri Krishna College of Engineering and Technology Coimbatore",
+        "display_name": "Sri Krishna College of Engineering and Technology, Sri Krishna College Road, Kovaipudur, Ward 91, South Zone, Madukkarai, Coimbatore South, Coimbatore, Tamil Nadu, 641105, India",
+        "osm_id": "node/1474928621",
+        "latitude": 10.9371249,
+        "longitude": 76.9564045
+      },
+      {
+        "query": "Rathinam Technical Campus Coimbatore",
+        "display_name": "Rathinam Technical Campus, Rathinam College Road, Ward 100, South Zone, Eachanari, Coimbatore South, Coimbatore, Tamil Nadu, 641021, India",
+        "osm_id": "node/13249353722",
+        "latitude": 10.9329868,
+        "longitude": 76.9769453
+      },
+      {
+        "query": "Karpagam Academy of Higher Education Coimbatore",
+        "display_name": "Karpagam Academy of Higher Education, Pollachi - Coimbatore Salai, Malumachampatti, Coimbatore South, Coimbatore, Tamil Nadu, 641050, India",
+        "osm_id": "way/640191051",
+        "latitude": 10.9174272,
+        "longitude": 76.9882592
+      }
+    ],
+    "errors": [
+      "Overpass error: 502 Server Error: Bad Gateway for url: https://overpass-api.de/api/interpreter"
+    ]
+  },
+  "openaq": {
+    "retrieved_at": "2026-12-20T08:20:29.547679+00:00",
+    "url": "https://api.openaq.org/v3/locations?coordinates=11.0168,76.9558&radius=25000",
+    "api_key_configured": true,
+    "locations": [
+      {
+        "id": 8914,
+        "name": "SIDCO Kurichi, Coimbatore - TNPCB",
+        "locality": null,
+        "provider": "CPCB",
+        "owner": "Tamil Nadu Pollution Control Board",
+        "coordinates": {
+          "latitude": 10.942451,
+          "longitude": 76.978996
+        },
+        "datetimeFirst": "2025-02-18T20:30:00Z",
+        "datetimeLast": "2026-12-20T07:15:00Z",
+        "latest_count": 12,
+        "latest_sample": [
+          {
+            "datetime": {
+              "utc": "2026-12-20T07:15:00Z",
+              "local": "2026-12-20T12:45:00+05:30"
+            },
+            "value": 0.0,
+            "coordinates": {
+              "latitude": 10.942451,
+              "longitude": 76.978996
+            },
+            "sensorsId": 12235800,
+            "locationsId": 8914
+          },
+          {
+            "datetime": {
+              "utc": "2026-12-20T07:15:00Z",
+              "local": "2026-12-20T12:45:00+05:30"
+            },
+            "value": 44.45,
+            "coordinates": {
+              "latitude": 10.942451,
+              "longitude": 76.978996
+            },
+            "sensorsId": 12235806,
+            "locationsId": 8914
+          },
+          {
+            "datetime": {
+              "utc": "2026-12-20T07:15:00Z",
+              "local": "2026-12-20T12:45:00+05:30"
+            },
+            "value": 60.0,
+            "coordinates": {
+              "latitude": 10.942451,
+              "longitude": 76.978996
+            },
+            "sensorsId": 12235808,
+            "locationsId": 8914
+          },
+          {
+            "datetime": {
+              "utc": "2026-12-20T07:15:00Z",
+              "local": "2026-12-20T12:45:00+05:30"
+            },
+            "value": 32.13,
+            "coordinates": {
+              "latitude": 10.942451,
+              "longitude": 76.978996
+            },
+            "sensorsId": 12235804,
+            "locationsId": 8914
+          },
+          {
+            "datetime": {
+              "utc": "2026-12-20T07:15:00Z",
+              "local": "2026-12-20T12:45:00+05:30"
+            },
+            "value": 4.87,
+            "coordinates": {
+              "latitude": 10.942451,
+              "longitude": 76.978996
+            },
+            "sensorsId": 12235801,
+            "locationsId": 8914
+          },
+          {
+            "datetime": {
+              "utc": "2026-12-20T07:15:00Z",
+              "local": "2026-12-20T12:45:00+05:30"
+            },
+            "value": 29.37,
+            "coordinates": {
+              "latitude": 10.942451,
+              "longitude": 76.978996
+            },
+            "sensorsId": 12235805,
+            "locationsId": 8914
+          }
+        ],
+        "sensors": [
+          {
+            "sensor_id": 12235800,
+            "parameter": "co",
+            "units": "\u00b5g/m\u00b3",
+            "found_count": ">100",
+            "sample_returned": 100,
+            "sample_min_date": "2025-02-18T20:30:00Z",
+            "sample_max_date": "2025-02-19T22:15:00Z",
+            "sample_nulls": 0
+          },
+          {
+            "sensor_id": 12235801,
+            "parameter": "no",
+            "units": "\u00b5g/m\u00b3",
+            "found_count": ">100",
+            "sample_returned": 100,
+            "sample_min_date": "2025-02-18T20:30:00Z",
+            "sample_max_date": "2025-02-19T22:15:00Z",
+            "sample_nulls": 0
+          },
+          {
+            "sensor_id": 12235802,
+            "parameter": "no2",
+            "units": "\u00b5g/m\u00b3",
+            "found_count": ">100",
+            "sample_returned": 100,
+            "sample_min_date": "2025-02-18T20:30:00Z",
+            "sample_max_date": "2025-02-19T22:15:00Z",
+            "sample_nulls": 0
+          },
+          {
+            "sensor_id": 14340916,
+            "parameter": "nox",
+            "units": "ppb",
+            "found_count": ">100",
+            "sample_returned": 100,
+            "sample_min_date": "2025-02-18T20:30:00Z",
+            "sample_max_date": "2025-02-19T22:15:00Z",
+            "sample_nulls": 0
+          },
+          {
+            "sensor_id": 12235803,
+            "parameter": "o3",
+            "units": "\u00b5g/m\u00b3",
+            "found_count": ">100",
+            "sample_returned": 100,
+            "sample_min_date": "2025-02-18T20:30:00Z",
+            "sample_max_date": "2025-02-19T22:15:00Z",
+            "sample_nulls": 0
+          },
+          {
+            "sensor_id": 12235804,
+            "parameter": "pm10",
+            "units": "\u00b5g/m\u00b3",
+            "found_count": ">100",
+            "sample_returned": 100,
+            "sample_min_date": "2025-02-18T20:30:00Z",
+            "sample_max_date": "2025-02-19T22:15:00Z",
+            "sample_nulls": 0
+          },
+          {
+            "sensor_id": 12235805,
+            "parameter": "pm25",
+            "units": "\u00b5g/m\u00b3",
+            "found_count": ">100",
+            "sample_returned": 100,
+            "sample_min_date": "2025-02-18T20:30:00Z",
+            "sample_max_date": "2025-02-19T22:15:00Z",
+            "sample_nulls": 0
+          },
+          {
+            "sensor_id": 12235806,
+            "parameter": "relativehumidity",
+            "units": "%",
+            "found_count": ">100",
+            "sample_returned": 100,
+            "sample_min_date": "2025-02-18T20:30:00Z",
+            "sample_max_date": "2025-02-19T22:15:00Z",
+            "sample_nulls": 0
+          },
+          {
+            "sensor_id": 12235807,
+            "parameter": "so2",
+            "units": "\u00b5g/m\u00b3",
+            "found_count": ">100",
+            "sample_returned": 100,
+            "sample_min_date": "2025-02-18T20:30:00Z",
+            "sample_max_date": "2025-02-19T22:15:00Z",
+            "sample_nulls": 0
+          },
+          {
+            "sensor_id": 12235808,
+            "parameter": "temperature",
+            "units": "c",
+            "found_count": ">100",
+            "sample_returned": 100,
+            "sample_min_date": "2025-02-18T20:30:00Z",
+            "sample_max_date": "2025-02-19T22:15:00Z",
+            "sample_nulls": 0
+          },
+          {
+            "sensor_id": 14340917,
+            "parameter": "wind_direction",
+            "units": "deg",
+            "found_count": ">100",
+            "sample_returned": 100,
+            "sample_min_date": "2025-02-18T20:30:00Z",
+            "sample_max_date": "2025-02-19T22:15:00Z",
+            "sample_nulls": 0
+          },
+          {
+            "sensor_id": 14340918,
+            "parameter": "wind_speed",
+            "units": "m/s",
+            "found_count": ">100",
+            "sample_returned": 100,
+            "sample_min_date": "2025-02-18T20:30:00Z",
+            "sample_max_date": "2025-02-19T22:15:00Z",
+            "sample_nulls": 0
+          }
+        ]
+      },
+      {
+        "id": 358457,
+        "name": "PSG College of Arts and Science, Coimbatore - TNPCB",
+        "locality": null,
+        "provider": "CPCB",
+        "owner": "Tamil Nadu Pollution Control Board",
+        "coordinates": {
+          "latitude": 11.0328,
+          "longitude": 77.0349
+        },
+        "datetimeFirst": "2022-09-13T12:00:00Z",
+        "datetimeLast": "2026-07-02T05:15:00Z",
+        "latest_count": 12,
+        "latest_sample": [
+          {
+            "datetime": {
+              "utc": "2026-07-02T05:15:00Z",
+              "local": "2026-07-02T10:45:00+05:30"
+            },
+            "value": 2.61,
+            "coordinates": {
+              "latitude": 11.0328,
+              "longitude": 77.0349
+            },
+            "sensorsId": 12253614,
+            "locationsId": 358457
+          },
+          {
+            "datetime": {
+              "utc": "2026-07-02T05:15:00Z",
+              "local": "2026-07-02T10:45:00+05:30"
+            },
+            "value": 18.3,
+            "coordinates": {
+              "latitude": 11.0328,
+              "longitude": 77.0349
+            },
+            "sensorsId": 12262466,
+            "locationsId": 358457
+          },
+          {
+            "datetime": {
+              "utc": "2026-07-02T05:15:00Z",
+              "local": "2026-07-02T10:45:00+05:30"
+            },
+            "value": 24.93,
+            "coordinates": {
+              "latitude": 11.0328,
+              "longitude": 77.0349
+            },
+            "sensorsId": 12354707,
+            "locationsId": 358457
+          },
+          {
+            "datetime": {
+              "utc": "2026-03-13T13:00:00Z",
+              "local": "2026-03-13T18:30:00+05:30"
+            },
+            "value": 0.0,
+            "coordinates": {
+              "latitude": 11.0328,
+              "longitude": 77.0349
+            },
+            "sensorsId": 13146094,
+            "locationsId": 358457
+          },
+          {
+            "datetime": {
+              "utc": "2026-07-02T05:15:00Z",
+              "local": "2026-07-02T10:45:00+05:30"
+            },
+            "value": 60.35,
+            "coordinates": {
+              "latitude": 11.0328,
+              "longitude": 77.0349
+            },
+            "sensorsId": 12237284,
+            "locationsId": 358457
+          },
+          {
+            "datetime": {
+              "utc": "2026-07-02T05:15:00Z",
+              "local": "2026-07-02T10:45:00+05:30"
+            },
+            "value": 30.62,
+            "coordinates": {
+              "latitude": 11.0328,
+              "longitude": 77.0349
+            },
+            "sensorsId": 12237285,
+            "locationsId": 358457
+          }
+        ],
+        "sensors": [
+          {
+            "sensor_id": 13146094,
+            "parameter": "co",
+            "units": "\u00b5g/m\u00b3",
+            "found_count": ">100",
+            "sample_returned": 100,
+            "sample_min_date": "2022-09-13T12:00:00Z",
+            "sample_max_date": "2022-09-26T11:00:00Z",
+            "sample_nulls": 0
+          },
+          {
+            "sensor_id": 12244857,
+            "parameter": "no",
+            "units": "\u00b5g/m\u00b3",
+            "found_count": ">100",
+            "sample_returned": 100,
+            "sample_min_date": "2025-02-19T11:00:00Z",
+            "sample_max_date": "2025-08-13T04:15:00Z",
+            "sample_nulls": 0
+          },
+          {
+            "sensor_id": 12244858,
+            "parameter": "no2",
+            "units": "\u00b5g/m\u00b3",
+            "found_count": ">100",
+            "sample_returned": 100,
+            "sample_min_date": "2022-09-13T12:00:00Z",
+            "sample_max_date": "2022-09-26T11:00:00Z",
+            "sample_nulls": 0
+          },
+          {
+            "sensor_id": 14342179,
+            "parameter": "nox",
+            "units": "ppb",
+            "found_count": ">100",
+            "sample_returned": 100,
+            "sample_min_date": "2025-02-19T11:00:00Z",
+            "sample_max_date": "2025-08-13T04:15:00Z",
+            "sample_nulls": 0
+          },
+          {
+            "sensor_id": 12244859,
+            "parameter": "o3",
+            "units": "\u00b5g/m\u00b3",
+            "found_count": ">100",
+            "sample_returned": 100,
+            "sample_min_date": "2022-09-13T12:00:00Z",
+            "sample_max_date": "2022-09-26T11:00:00Z",
+            "sample_nulls": 3
+          },
+          {
+            "sensor_id": 12354707,
+            "parameter": "pm10",
+            "units": "\u00b5g/m\u00b3",
+            "found_count": ">100",
+            "sample_returned": 100,
+            "sample_min_date": "2022-09-13T12:00:00Z",
+            "sample_max_date": "2022-09-26T11:00:00Z",
+            "sample_nulls": 2
+          },
+          {
+            "sensor_id": 12262466,
+            "parameter": "pm25",
+            "units": "\u00b5g/m\u00b3",
+            "found_count": ">100",
+            "sample_returned": 100,
+            "sample_min_date": "2022-09-13T12:00:00Z",
+            "sample_max_date": "2022-09-26T11:00:00Z",
+            "sample_nulls": 12
+          },
+          {
+            "sensor_id": 12237284,
+            "parameter": "relativehumidity",
+            "units": "%",
+            "found_count": ">100",
+            "sample_returned": 100,
+            "sample_min_date": "2025-02-18T20:15:00Z",
+            "sample_max_date": "2025-02-19T23:15:00Z",
+            "sample_nulls": 0
+          },
+          {
+            "sensor_id": 12253614,
+            "parameter": "so2",
+            "units": "\u00b5g/m\u00b3",
+            "found_count": ">100",
+            "sample_returned": 100,
+            "sample_min_date": "2022-09-13T12:00:00Z",
+            "sample_max_date": "2022-09-26T11:00:00Z",
+            "sample_nulls": 0
+          },
+          {
+            "sensor_id": 12237285,
+            "parameter": "temperature",
+            "units": "c",
+            "found_count": ">100",
+            "sample_returned": 100,
+            "sample_min_date": "2025-02-18T20:15:00Z",
+            "sample_max_date": "2025-02-19T23:15:00Z",
+            "sample_nulls": 0
+          },
+          {
+            "sensor_id": 14341254,
+            "parameter": "wind_direction",
+            "units": "deg",
+            "found_count": ">100",
+            "sample_returned": 100,
+            "sample_min_date": "2025-02-18T20:15:00Z",
+            "sample_max_date": "2025-02-19T23:15:00Z",
+            "sample_nulls": 0
+          },
+          {
+            "sensor_id": 14341255,
+            "parameter": "wind_speed",
+            "units": "m/s",
+            "found_count": ">100",
+            "sample_returned": 100,
+            "sample_min_date": "2025-02-18T20:15:00Z",
+            "sample_max_date": "2025-02-19T23:15:00Z",
+            "sample_nulls": 0
+          }
+        ]
+      }
+    ],
+    "errors": []
+  },
+  "cpcb": {
+    "retrieved_at": "2026-12-20T08:21:02.176958+00:00",
+    "url": "https://api.data.gov.in/resource/3b01bcb8-0b14-4abf-b6f2-c1bfd384ba69",
+    "api_key_configured": true,
+    "records": [],
+    "errors": [
+      "CPCB API error: HTTPSConnectionPool(host='api.data.gov.in', port=443): Read timed out. (read timeout=30)"
+    ]
+  },
+  "open_meteo": {
+    "retrieved_at": "2026-12-20T08:21:33.718782+00:00",
+    "errors": [],
+    "weather_archive": {
+      "url": "https://archive-api.open-meteo.com/v1/archive",
+      "start_date": "2026-11-19",
+      "end_date": "2026-12-18",
+      "hourly_points": 720,
+      "null_temp_count": 0,
+      "null_wind_count": 0
+    },
+    "aq_cams_archive": {
+      "url": "https://air-quality-api.open-meteo.com/v1/air-quality",
+      "hourly_points": 744,
+      "first_time": "2026-11-20T00:00",
+      "last_time": "2026-12-20T23:00",
+      "null_pm25": 0
+    }
+  }
+}

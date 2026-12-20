@@ -1,0 +1,67 @@
+{
+  "_notice": "MOCK DEVELOPMENT DATA ONLY — NOT LIVE MEASUREMENTS. Used only when explicitly loaded in local development mode without live API keys.",
+  "stations": [
+    {
+      "station_id": "mock-cpcb-sidco",
+      "station_name": "SIDCO Kurichi (Mock Dev Station)",
+      "latitude": 10.9425,
+      "longitude": 76.9765,
+      "city": "Coimbatore",
+      "source": "mock_dev",
+      "is_mock": true
+    },
+    {
+      "station_id": "mock-openaq-peelamedu",
+      "station_name": "Peelamedu Campus Monitor (Mock Dev Station)",
+      "latitude": 11.0292,
+      "longitude": 77.0215,
+      "city": "Coimbatore",
+      "source": "mock_dev",
+      "is_mock": true
+    },
+    {
+      "station_id": "mock-cpcb-rs-puram",
+      "station_name": "RS Puram Urban (Mock Dev Station)",
+      "latitude": 11.0095,
+      "longitude": 76.9525,
+      "city": "Coimbatore",
+      "source": "mock_dev",
+      "is_mock": true
+    }
+  ],
+  "observations": [
+    {
+      "station_id": "mock-openaq-peelamedu",
+      "station_name": "Peelamedu Campus Monitor (Mock Dev Station)",
+      "latitude": 11.0292,
+      "longitude": 77.0215,
+      "pollutants": { "pm25": 42.5, "pm10": 78.0, "no2": 24.0, "so2": 11.0, "o3": 36.0 },
+      "source_aqi": null,
+      "age_minutes_offset": 15,
+      "source": "mock_dev",
+      "is_mock": true
+    },
+    {
+      "station_id": "mock-cpcb-rs-puram",
+      "station_name": "RS Puram Urban (Mock Dev Station)",
+      "latitude": 11.0095,
+      "longitude": 76.9525,
+      "pollutants": { "pm25": 68.0, "pm10": 124.0, "no2": 38.0, "so2": 14.0, "o3": null },
+      "source_aqi": null,
+      "age_minutes_offset": 95,
+      "source": "mock_dev",
+      "is_mock": true
+    },
+    {
+      "station_id": "mock-cpcb-sidco",
+      "station_name": "SIDCO Kurichi (Mock Dev Station)",
+      "latitude": 10.9425,
+      "longitude": 76.9765,
+      "pollutants": { "pm25": 96.0, "pm10": 168.0, "no2": 45.0, "so2": null, "o3": null },
+      "source_aqi": null,
+      "age_minutes_offset": 290,
+      "source": "mock_dev",
+      "is_mock": true
+    }
+  ]
+}

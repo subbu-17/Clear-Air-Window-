@@ -1,0 +1,10 @@
+# Full local development & ML training dependencies
+-r requirements.txt
+pandas>=2.2.0,<2.3.0
+scikit-learn>=1.5.0,<1.7.0
+joblib>=1.4.0,<2.0.0
+boto3>=1.34.0,<2.0.0
+fastapi>=0.111.0,<1.0.0
+uvicorn>=0.30.0,<1.0.0
+pytest>=8.2.0,<9.0.0
+httpx>=0.27.0,<1.0.0
